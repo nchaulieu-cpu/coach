@@ -1,0 +1,7 @@
+# Seuls les fichiers de l'appli sont publiés (pas les notes ni l'ancienne version)
+*
+!.gitignore
+!index.html
+!sw.js
+!manifest.webmanifest
+!icone-*.png
