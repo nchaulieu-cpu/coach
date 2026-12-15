@@ -9,12 +9,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
-<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a100d" media="(prefers-color-scheme: dark)">
 <title>Mon coach maison</title>
 <meta name="claude:search" content="Application de coaching sportif à la maison, épurée, aux couleurs d'un court de tennis : séances guidées de 20 ou 30 minutes au poids du corps, corde à sauter et haltères légères, avec voix, chronos et défi 100 pompes compté en touchant l'écran avec le nez. Comprend un vision board d'images et de phrases, le suivi des habitudes alimentaires, des protéines, du poids, des photos de progression et des badges.">
 <style>
-:root{--bg:#f4f3ee;--carte:#fff;--creux:#e8e7df;--ink:#12211a;--doux:#6a756f;--trait:#e1e0d7;--acc:#11613f;--court:#11613f;--sur:#fff;--repos:#e3efe7;--balle:#d7f04a;--balle-ink:#1d2a06;--teinte:#dcebe2;--ombre:0 1px 2px rgba(18,33,26,.05),0 6px 18px rgba(18,33,26,.06);
+:root{--bg:#fff;--carte:#f3f5f2;--creux:#eceeea;--ink:#12211a;--doux:#6a756f;--trait:#e4e7e3;--acc:#11613f;--court:#11613f;--sur:#fff;--repos:#e3efe7;--balle:#d7f04a;--balle-ink:#1d2a06;--teinte:#dcebe2;--ombre:none;
 --texte:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a100d;--carte:#151d19;--creux:#0f1612;--ink:#edf2ee;--doux:#8e9a93;--trait:#25302a;--acc:#2e9e6a;--court:#145c3d;--sur:#fff;--repos:#0f2a1d;--balle:#d7f04a;--balle-ink:#1d2a06;--teinte:#143322;--ombre:none}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0a100d;--carte:#151d19;--creux:#0f1612;--ink:#edf2ee;--doux:#8e9a93;--trait:#25302a;--acc:#2e9e6a;--court:#145c3d;--sur:#fff;--repos:#0f2a1d;--balle:#d7f04a;--balle-ink:#1d2a06;--teinte:#143322;--ombre:none}
@@ -226,7 +226,7 @@ input{background:var(--carte);box-shadow:inset 0 0 0 1px var(--trait)}
 /* barre d'onglets flottante, au-dessus du trait d'accueil */
 #nav{position:fixed;z-index:10;left:14px;right:14px;bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px));max-width:520px;margin:0 auto;
   padding:5px;gap:2px;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);border-radius:30px;
-  background:color-mix(in srgb,var(--carte) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
   box-shadow:0 10px 30px rgba(18,33,26,.14),0 1px 3px rgba(18,33,26,.08)}
 #nav button{min-height:54px;padding:7px 2px 6px;border-radius:24px;font-size:.7rem;gap:2px;transition:background .2s,color .2s}
 #nav button[aria-current="page"]{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:650}
