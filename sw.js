@@ -1,5 +1,5 @@
 /* Hors ligne : on essaie le réseau (pour avoir la dernière version), sinon la copie gardée. */
-const V="coach-v1";
+const V="coach-v2";
 const FICHIERS=["./","index.html","manifest.webmanifest","icone-180.png","icone-192.png","icone-512.png"];
 
 self.addEventListener("install",e=>{
@@ -17,7 +17,8 @@ self.addEventListener("fetch",e=>{
     const rend=x=>{ if(!fait&&x){ fait=true; fini(x); } };
     /* réseau trop lent (salle, sous-sol) : la copie gardée au bout de 3 s */
     const t=setTimeout(()=>copie().then(rend),3000);
-    fetch(r).then(res=>{
+    /* no-cache : toujours demander au serveur s'il y a une nouvelle version */
+    fetch(r.url,{cache:"no-cache",credentials:"same-origin"}).then(res=>{
       clearTimeout(t);
       if(res.ok){ const c=res.clone(); caches.open(V).then(x=>x.put(r,c)); }
       rend(res);
