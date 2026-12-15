@@ -2,21 +2,22 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Coach">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a100d" media="(prefers-color-scheme: dark)">
 <title>Mon coach maison</title>
-<meta name="claude:search" content="Application de coaching sportif à la maison, en noir et blanc épuré : séances guidées de 20 ou 30 minutes au poids du corps, corde à sauter et haltères légères, avec voix, chronos et défi 100 pompes compté en touchant l'écran avec le nez. Comprend un vision board d'images et de phrases, le suivi des habitudes alimentaires, des protéines, du poids, des photos de progression et des badges.">
+<meta name="claude:search" content="Application de coaching sportif à la maison, épurée, aux couleurs d'un court de tennis : séances guidées de 20 ou 30 minutes au poids du corps, corde à sauter et haltères légères, avec voix, chronos et défi 100 pompes compté en touchant l'écran avec le nez. Comprend un vision board d'images et de phrases, le suivi des habitudes alimentaires, des protéines, du poids, des photos de progression et des badges.">
 <style>
-:root{--bg:#fff;--carte:#f4f4f5;--ink:#111;--doux:#6e6e73;--trait:#e4e4e7;--acc:#111;--sur:#fff;--repos:#f4f4f5;
+:root{--bg:#f4f3ee;--carte:#fff;--creux:#e8e7df;--ink:#12211a;--doux:#6a756f;--trait:#e1e0d7;--acc:#11613f;--court:#11613f;--sur:#fff;--repos:#e3efe7;--balle:#d7f04a;--balle-ink:#1d2a06;--teinte:#dcebe2;--ombre:0 1px 2px rgba(18,33,26,.05),0 6px 18px rgba(18,33,26,.06);
 --texte:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--carte:#1c1c1e;--ink:#f5f5f7;--doux:#8e8e93;--trait:#2c2c2e;--acc:#f5f5f7;--sur:#000;--repos:#1c1c1e}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--carte:#1c1c1e;--ink:#f5f5f7;--doux:#8e8e93;--trait:#2c2c2e;--acc:#f5f5f7;--sur:#000;--repos:#1c1c1e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a100d;--carte:#151d19;--creux:#0f1612;--ink:#edf2ee;--doux:#8e9a93;--trait:#25302a;--acc:#2e9e6a;--court:#145c3d;--sur:#fff;--repos:#0f2a1d;--balle:#d7f04a;--balle-ink:#1d2a06;--teinte:#143322;--ombre:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a100d;--carte:#151d19;--creux:#0f1612;--ink:#edf2ee;--doux:#8e9a93;--trait:#25302a;--acc:#2e9e6a;--court:#145c3d;--sur:#fff;--repos:#0f2a1d;--balle:#d7f04a;--balle-ink:#1d2a06;--teinte:#143322;--ombre:none}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--texte);display:flex;flex-direction:column;overflow:hidden;
@@ -212,6 +213,75 @@ dd{margin:2px 0 0;color:var(--doux)}
 .puces button{min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--trait);background:none}
 .puces button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--sur)}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:40;background:var(--acc);color:var(--sur);padding:10px 16px;border-radius:14px;font-weight:600;font-size:.92rem;max-width:90vw;text-align:center}
+
+/* ---------- couleurs « court de tennis » et iPhone plein écran ---------- */
+html,body{height:100dvh}
+.col{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+h1{color:var(--ink)}
+.tete p{color:var(--acc);font-weight:600;font-size:.9rem}
+.b{background:var(--carte);box-shadow:var(--ombre)}
+.b.plein{box-shadow:none}
+input{background:var(--carte);box-shadow:inset 0 0 0 1px var(--trait)}
+
+/* barre d'onglets flottante, au-dessus du trait d'accueil */
+#nav{position:fixed;z-index:10;left:14px;right:14px;bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px));max-width:520px;margin:0 auto;
+  padding:5px;gap:2px;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);border-radius:30px;
+  background:color-mix(in srgb,var(--carte) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  box-shadow:0 10px 30px rgba(18,33,26,.14),0 1px 3px rgba(18,33,26,.08)}
+#nav button{min-height:54px;padding:7px 2px 6px;border-radius:24px;font-size:.7rem;gap:2px;transition:background .2s,color .2s}
+#nav button[aria-current="page"]{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:650}
+#nav svg{width:25px;height:25px}
+
+/* semaine */
+#points .on i{background:var(--balle);border-color:var(--balle);color:var(--balle-ink)}
+#points .auj{color:var(--acc)}
+#points .auj:not(.on) i{border-color:var(--acc);border-width:2px}
+#coach{padding-left:12px;border-left:3px solid var(--balle)}
+
+/* carte de séance : un court vu de haut */
+#carte{background:var(--court);color:var(--sur);position:relative;overflow:hidden;box-shadow:0 12px 30px color-mix(in srgb,var(--court) 30%,transparent)}
+#carte::before{content:"";position:absolute;top:-2px;right:-40px;width:150px;height:76px;border:2px solid rgba(255,255,255,.14);border-top:0;border-right:0;border-bottom-left-radius:2px}
+#carte::after{content:"";position:absolute;top:-2px;right:34px;width:2px;height:76px;background:rgba(255,255,255,.14)}
+#carte>*{position:relative;z-index:1}
+#carte .sur{opacity:.75}
+#carte .duree button{color:var(--sur)}
+#carte .duree button[aria-pressed="true"]{background:var(--sur);color:var(--court);border-color:var(--sur)}
+#go{background:var(--balle);color:var(--balle-ink);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#carte .lien{opacity:.75}
+
+/* tuiles et cartes blanches */
+.tuile,.cibles>div,.note,.vStats div,#vGrille>div,.ligne{background:var(--carte);box-shadow:var(--ombre)}
+.tuile small{color:var(--acc);font-weight:600}
+.tuile b.vide{color:var(--doux)}
+.icone{background:var(--carte);box-shadow:var(--ombre);color:var(--acc)}
+.seg{background:var(--creux)}
+.seg button[aria-pressed="true"]{background:var(--carte);color:var(--acc)}
+#vGrille p{color:var(--acc)}
+.vStats .gros,.cibles .gros,.stats .gros,#recN{color:var(--acc)}
+
+/* graphiques, paliers, badges */
+.barres i{background:var(--teinte)}
+.barres .auj i{background:var(--acc)}
+#courbe{color:var(--ink)}
+#courbe polyline{stroke:var(--acc)}
+#courbe circle{fill:var(--acc)}
+.barre{background:var(--teinte);height:8px;border-radius:4px}
+.barre i{background:linear-gradient(90deg,var(--acc),#3aa76d)}
+.paliers li.ok,.badges .ok i{background:var(--balle);border-color:var(--balle);color:var(--balle-ink)}
+.coche[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--sur)}
+.cpt.ok output{color:var(--acc);text-decoration-color:var(--balle)}
+
+/* séance guidée */
+#pHaut{padding-top:calc(10px + env(safe-area-inset-top))}
+#pZone.compte #pGros{color:var(--acc)}
+#pZone.touche{background:var(--balle)}
+#pZone.repos #pGros{color:var(--acc);opacity:.7}
+#pLab{color:var(--acc);font-weight:600}
+
+/* feuilles et messages */
+#feuille{max-height:88dvh;background:var(--bg)}
+#feuille h2{color:var(--ink)}
+#toast{top:calc(10px + env(safe-area-inset-top));box-shadow:0 8px 24px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -257,7 +327,7 @@ dd{margin:2px 0 0;color:var(--doux)}
     </section>
     <section class="bloc">
       <h2>Ton assiette</h2>
-      <div class="assiette" aria-hidden="true"><span style="flex:2;background:var(--acc);color:var(--sur)">Légumes</span><span style="flex:1;background:var(--doux);color:var(--sur)">Protéines</span><span style="flex:1;background:var(--trait)">Féculents</span></div>
+      <div class="assiette" aria-hidden="true"><span style="flex:2;background:var(--acc);color:var(--sur)">Légumes</span><span style="flex:1;background:var(--balle);color:var(--balle-ink)">Protéines</span><span style="flex:1;background:var(--trait)">Féculents</span></div>
       <p>La moitié de légumes, un quart de protéines (une paume de main), un quart de féculents. Les jours de séance ou de tennis, prends tes féculents au repas qui suit l'effort.</p>
       <dl>
         <dt>Petit-déjeuner</dt><dd>Skyr ou fromage blanc, flocons d'avoine, fruits rouges. Ou 3 œufs et du pain complet.</dd>
